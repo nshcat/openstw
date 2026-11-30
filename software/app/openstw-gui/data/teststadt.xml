@@ -224,6 +224,12 @@
                         <Layer Type="HpSignal" Orientation="Forward" SignalMast="S1"/>
                     </Layers>
                 </Tile>
+                <Tile X="2" Y="0">
+                    <Layers>
+                        <Layer Type="Switch" Style="Steep" Orientation="Forward" Branch="Down" Switch="W1"
+                               TrackSection="TS2"/>
+                    </Layers>
+                </Tile>
             </Tiles>
         </Stelltisch>
     </SpDr>

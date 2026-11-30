@@ -44,7 +44,25 @@ namespace Rendering
         // Paint the entire switch. This should be called with any required
         // rotation state already applied, and with the adjusted feature orientation
         // passed. This method will always draw a switch with the branch pointing up!
-        void paintSwitch(QPainter* painter, Openstw::SpDr::FeatureOrientation orientation);
+        void paintSwitch(QPainter* painter, const QRectF& boundingRect, Openstw::SpDr::FeatureOrientation orientation);
+
+        // Draw the horizontal track going from left to right, which includes the
+        // switch stem and straight arm.
+        void paintHorizontalTrackBase(QPainter* painter, const QRectF& boundingRect);
+
+        // Calculate the dimensions and location of the Weichentaste.
+        QRectF measureWeichenTaste(const QRectF& boundingRect, Openstw::SpDr::FeatureOrientation orientation);
+
+        // Draw the occupancy indicator for the switch stem.
+        void paintStemIndicator(QPainter* painter, const QRectF& boundingRect,
+                                Openstw::SpDr::FeatureOrientation orientation);
+
+        // Draw the occupancy indicator for the switch straight arm.
+        void paintStraightIndicator(QPainter* painter, const QRectF& boundingRect,
+                                    Openstw::SpDr::FeatureOrientation orientation);
+
+        // Draw the switch diverging arm.
+        void paintBranch(QPainter* painter, const QRectF& boundingRect, Openstw::SpDr::FeatureOrientation orientation);
 
     protected:
         // The feature we are rendering.
