@@ -10,16 +10,11 @@ namespace Rendering
 
     TrackIndicatorFeatureObject::TrackIndicatorFeatureObject(const Openstw::SpDr::TrackIndicatorFeature* feature,
                                                              TileGraphicsObject* parent)
-        : TileFeatureGraphicsObject{Openstw::SpDr::FeatureType::TrackIndicator, parent, false}, m_feature{feature}
+        : TileFeatureGraphicsObject{feature, parent, false}, m_feature{feature}
     {
         // Retrieve the aperture representing the occupancy indicator, and listen for
         // state changes
-        this->m_indicatorAperture = feature->occupancyIndicator();
-
-        // clang-format off
-        connect(this->m_indicatorAperture, &Openstw::SpDr::Aperture::stateChanged,
-                this, &TrackIndicatorFeatureObject::onIndicatorStateChanged);
-        // clang-format on
+        this->m_indicatorAperture = this->linkAperture(feature->occupancyIndicator());
     }
 
     QRectF TrackIndicatorFeatureObject::boundingRect() const
@@ -72,11 +67,5 @@ namespace Rendering
         this->drawBesetztMelder(painter, trackRect, this->m_indicatorAperture);
 
         painter->restore();
-    }
-
-    void TrackIndicatorFeatureObject::onIndicatorStateChanged(Openstw::SpDr::ApertureState newState)
-    {
-        // Trigger a redraw.
-        this->update();
     }
 }

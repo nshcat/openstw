@@ -63,20 +63,15 @@ namespace Rendering
         // Draw mast segment.
         void drawMastSegment(QPainter* painter, const QRectF& location) const;
 
-    protected slots:
-        // Called whenever the state of any of the features apertures changes.
-        // Will trigger a redraw of the whole feature.
-        void onApertureStateChanged(Openstw::SpDr::ApertureState newState);
-
     protected:
         // The feature we are rendering.
         const Openstw::SpDr::HpSignalFeature* m_feature;
 
         // Aperture representing the red signal lamp.
-        Openstw::SpDr::Aperture* m_redLamp;
+        const Openstw::SpDr::Aperture* m_redLamp;
 
         // Aperture representing the green signal lamp.
-        Openstw::SpDr::Aperture* m_greenLamp;
+        const Openstw::SpDr::Aperture* m_greenLamp;
 
         // Painter for the Hauptsignalschirm.
         HauptSignalSchirmPainter* m_signalPainter;

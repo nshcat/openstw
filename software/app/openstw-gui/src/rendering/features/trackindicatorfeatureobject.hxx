@@ -32,10 +32,6 @@ namespace Rendering
     protected:
         virtual void positionSelf() override;
 
-    protected slots:
-        // Called whenever the state of the occupancy indicator aperture changes
-        void onIndicatorStateChanged(Openstw::SpDr::ApertureState newState);
-
     protected:
         void drawBesetztMelder(QPainter* painter, const QRectF& trackRect,
                                const Openstw::SpDr::Aperture* aperture) const;
@@ -45,6 +41,6 @@ namespace Rendering
         const Openstw::SpDr::TrackIndicatorFeature* m_feature;
 
         // Aperture representing the occupancy indicator
-        Openstw::SpDr::Aperture* m_indicatorAperture;
+        const Openstw::SpDr::Aperture* m_indicatorAperture;
     };
 }

@@ -18,7 +18,7 @@ namespace Openstw::SpDr
     {
         Q_OBJECT
 
-    protected:
+    public:
         // Unique aperture identifiers that depend on the orientation
         // of this feature. This is required since there might be two
         // signal features on a single tile, and not including the orientation
@@ -52,10 +52,10 @@ namespace Openstw::SpDr
 
     public:
         // Aperture for the red signal lamp.
-        Aperture* redLamp() const;
+        const Aperture* redLamp() const;
 
         // Aperture for the green signal lamp.
-        Aperture* greenLamp() const;
+        const Aperture* greenLamp() const;
 
     protected:
         // Update the state of the lamp apertures, based on the

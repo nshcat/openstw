@@ -27,7 +27,7 @@ namespace Rendering
         constexpr static qreal hpPaddingBetweenLamps = 0.66f * hpSpaceForLamp;
 
     public:
-        explicit HauptSignalSchirmPainter(Aperture* redLamp, Aperture* greenLamp, BlinkGenerator* blink,
+        explicit HauptSignalSchirmPainter(const Aperture* redLamp, const Aperture* greenLamp, BlinkGenerator* blink,
                                           QObject* parent = nullptr);
 
     public:

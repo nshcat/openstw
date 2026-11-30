@@ -14,7 +14,7 @@
 namespace Openstw::SpDr
 {
     // SpDr tile feature that represents a switch.
-    class SwitchFeature : public OrientedFeatureLayer
+    class SwitchFeature : public OrientedFeatureLayer 
     {
         Q_OBJECT
 

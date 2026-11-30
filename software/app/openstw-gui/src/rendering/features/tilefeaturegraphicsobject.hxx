@@ -26,7 +26,7 @@ namespace Rendering
         // timer will cause this feature to be invalidated and redrawn.
         // Parameter `providesContextMenu` controls whether the user can right click
         // the feature to interact with a context menu.
-        TileFeatureGraphicsObject(Openstw::SpDr::FeatureType featureType, TileGraphicsObject* parent,
+        TileFeatureGraphicsObject(const Openstw::SpDr::FeatureLayer* featureLayer, TileGraphicsObject* parent,
                                   bool requiresBlinkImpulse, bool providesContextMenu = false);
 
     public:
@@ -36,10 +36,13 @@ namespace Rendering
         // Retrieve the tile graphics object this feature object belongs to.
         TileGraphicsObject* tileGraphicsObject() const;
 
+        // Reference to the feature layer this feature object is associated with.
+        const Openstw::SpDr::FeatureLayer* featureLayer() const;
+
     public:
         // Finishes setting up the graphics object to be ready for rendering.
         // Is called from the main tile graphics object.
-        void setup();     
+        void setup();
 
     public:
         // Implements `IContextMenuProvider`.
@@ -59,6 +62,22 @@ namespace Rendering
         // Determine whether the given aperture is currently on. This correctly
         // incorporates the global blink timer when it comes to blinking apertures.
         bool apertureIsOn(const Openstw::SpDr::Aperture* aperture) const;
+
+        // Retrieve aperture from feature layer associated with this graphics object,
+        // listen to its change signal for automatic redraw, and return pointer to it.
+        const Openstw::SpDr::Aperture* linkAperture(QStringView identifier);
+
+        // Listen to aperture state change signals for automatic redraw. Use this overload
+        // if the aperture reference is already available.
+        const Openstw::SpDr::Aperture* linkAperture(const Openstw::SpDr::Aperture* aperture);
+
+        // Retrieve button from feature layer associated with this graphics object,
+        // listen to its change signal for automatic redraw, and return pointer to it.
+        Openstw::SpDr::Button* linkButton(QStringView identifier);
+
+        // Listen to button state change signals for automatic redraw. Use this overload
+        // if the button reference is already available.
+        Openstw::SpDr::Button* linkButton(Openstw::SpDr::Button* button);
 
     protected:
         // Called when the tile component renderer needs this component
@@ -84,6 +103,14 @@ namespace Rendering
         // is true.
         void onBlinkImpulse(BlinkState state);
 
+        // Called whenever the state of any aperture linked to this feature object
+        // changes.
+        void onApertureStateChanged(Openstw::SpDr::ApertureState state);
+
+        // Called whenever the state of any button linked to this feature object
+        // changes.
+        void onButtonStateChanged(Openstw::SpDr::ButtonState state);
+
     protected:
         // Reference to the graphics object for the tile this feature layer belongs to.
         TileGraphicsObject* m_tileGraphicsObj{};
@@ -91,8 +118,8 @@ namespace Rendering
         // Whether this feature provides a context menu to the user.
         bool m_providesContextMenu{false};
 
-        // The specific type of feature layer this graphics object represents.
-        Openstw::SpDr::FeatureType m_featureType;
+        // The SpDr tile feature layer this feature object is associated with.
+        const Openstw::SpDr::FeatureLayer* m_featureLayer;
 
         // Whether this feature has apertures that can blink, and thus needs to
         // be rerendered whenever the global blink timer fires.

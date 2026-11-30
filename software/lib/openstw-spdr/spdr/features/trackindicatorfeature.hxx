@@ -41,7 +41,7 @@ namespace Openstw::SpDr
         TrackIndicatorGeometry geometry() const;
 
         // The aperture dispalying the occupancy state.
-        Aperture* occupancyIndicator() const;
+        const Aperture* occupancyIndicator() const;
 
     protected:
         // Update the state of the occupancy indicator aperture,

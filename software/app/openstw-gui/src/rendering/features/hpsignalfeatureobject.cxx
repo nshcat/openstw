@@ -9,24 +9,15 @@ namespace Rendering
 {
     HpSignalFeatureObject::HpSignalFeatureObject(const Openstw::SpDr::HpSignalFeature* feature,
                                                  TileGraphicsObject* parent)
-        : TileFeatureGraphicsObject{Openstw::SpDr::FeatureType::HpSignal, parent, true}, m_feature{feature}
+        : TileFeatureGraphicsObject{feature, parent, true}, m_feature{feature}
     {
         // Retrieve the signal lamp apertures.
-        this->m_redLamp = this->m_feature->redLamp();
-        this->m_greenLamp = this->m_feature->greenLamp();
+        this->m_redLamp = this->linkAperture(feature->redLamp());
+        this->m_greenLamp = this->linkAperture(feature->greenLamp());
 
         // Construct helper painter objects.
         this->m_signalPainter =
             new HauptSignalSchirmPainter{this->m_redLamp, this->m_greenLamp, this->blinkGenerator(), this};
-
-        // Listen to their state changing.
-        // clang-format off
-        connect(this->m_redLamp, &Openstw::SpDr::Aperture::stateChanged,
-                this, &HpSignalFeatureObject::onApertureStateChanged);
-
-        connect(this->m_greenLamp, &Openstw::SpDr::Aperture::stateChanged,
-                this, &HpSignalFeatureObject::onApertureStateChanged);
-        // clang-format on
     }
 
     QRectF HpSignalFeatureObject::boundingRect() const
@@ -143,11 +134,5 @@ namespace Rendering
         painter->setBrush(Qt::black);
         painter->setPen(rectanglePen(Qt::black, 1.0f));
         painter->drawRect(adjustRectForBorder(mastRect, 1.0f));
-    }
-
-    void HpSignalFeatureObject::onApertureStateChanged(Openstw::SpDr::ApertureState newState)
-    {
-        // Invalid feature layer object and redraw
-        this->update();
     }
 }

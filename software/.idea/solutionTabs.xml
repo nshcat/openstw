@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SolutionTabs">
+    <option name="groupMode" value="Custom rules" />
+    <option name="hideNativeEditorTabs" value="false" />
+    <option name="singleClickOpensFile" value="false" />
+    <rules>
+      <TabRule name="Spdr" pattern="*spdr/*" group="spdr" />
+      <TabRule name="Topo" pattern="*topo/*" color="#c7784b" group="topo" />
+      <TabRule name="Interlocking" pattern="*interlocking/*" color="#E8B04A" group="interlocking" />
+      <TabRule name="Core" pattern="*core/*" color="#64B587" group="core" />
+      <TabRule name="Sim" pattern="*sim/*" color="#e06c75" group="sim" />
+    </rules>
+  </component>
+</project>

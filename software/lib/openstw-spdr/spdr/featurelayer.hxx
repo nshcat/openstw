@@ -40,22 +40,16 @@ namespace Openstw::SpDr
         QSpan<Aperture const* const> apertures() const;
 
         // Retrieve aperture managed by this layer via its identifier.
-        std::optional<Aperture*> aperture(QStringView identifier);
-
-        // Retrieve aperture managed by this layer via its identifier.
         std::optional<const Aperture*> aperture(QStringView identifier) const;
 
         // Retrieve current state of aperture managed by this layer, via its identifier.
         std::optional<ApertureState> apertureState(QStringView identifier) const;
 
         // All buttons this feature layer manages.
-        QSpan<Button const* const> buttons() const;
+        QSpan<Button* const> buttons() const;
 
         // Retrieve button managed by this later via its identifier.
-        std::optional<const Button*> button(QStringView identifier) const;
-
-        // Retrieve button managed by this later via its identifier.
-        std::optional<Button*> button(QStringView identifier);
+        std::optional<Button*> button(QStringView identifier) const;
 
         // Retrieve current state of button managed by this layer, via its identifier.
         std::optional<ButtonState> buttonState(QStringView identifier) const;

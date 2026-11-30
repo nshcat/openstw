@@ -55,12 +55,12 @@ namespace Openstw::SpDr
         return new HpSignalFeature{mast, orientation, parent};
     }
 
-    Aperture* HpSignalFeature::redLamp() const
+    const Aperture* HpSignalFeature::redLamp() const
     {
         return this->m_redLamp;
     }
 
-    Aperture* HpSignalFeature::greenLamp() const
+    const Aperture* HpSignalFeature::greenLamp() const
     {
         return this->m_greenLamp;
     }

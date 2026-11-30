@@ -28,25 +28,6 @@ namespace Openstw::SpDr
         return {this->m_apertures};
     }
 
-    std::optional<Aperture*> FeatureLayer::aperture(QStringView identifier)
-    {
-        // Try to find aperture with that name.
-        // clang-format off
-        const auto iter = std::ranges::find_if(
-            this->m_apertures,
-            [&identifier](const auto* ap) -> bool
-            {
-                return ap->identifier() == identifier;
-            }
-        );
-        // clang-format on
-
-        if (iter == this->m_apertures.end())
-            return std::nullopt;
-
-        return {*iter};
-    }
-
     std::optional<const Aperture*> FeatureLayer::aperture(QStringView identifier) const
     {
         // Try to find aperture with that name.
@@ -81,31 +62,12 @@ namespace Openstw::SpDr
         // clang-format on
     }
 
-    QSpan<const Button* const> FeatureLayer::buttons() const
+    QSpan<Button* const> FeatureLayer::buttons() const
     {
         return {this->m_buttons};
     }
 
-    std::optional<const Button*> FeatureLayer::button(QStringView identifier) const
-    {
-        // Try to find button with that name.
-        // clang-format off
-        const auto iter = std::ranges::find_if(
-            this->m_buttons,
-            [&identifier](const auto* btt) -> bool
-            {
-                return btt->identifier() == identifier;
-            }
-        );
-        // clang-format on
-
-        if (iter == this->m_buttons.end())
-            return std::nullopt;
-
-        return {*iter};
-    }
-
-    std::optional<Button*> FeatureLayer::button(QStringView identifier)
+    std::optional<Button*> FeatureLayer::button(QStringView identifier) const
     {
         // Try to find button with that name.
         // clang-format off

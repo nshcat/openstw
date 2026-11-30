@@ -2,8 +2,8 @@
 
 namespace Rendering
 {
-    HauptSignalSchirmPainter::HauptSignalSchirmPainter(Aperture* redLamp, Aperture* greenLamp, BlinkGenerator* blink,
-                                                       QObject* parent)
+    HauptSignalSchirmPainter::HauptSignalSchirmPainter(const Aperture* redLamp, const Aperture* greenLamp,
+                                                       BlinkGenerator* blink, QObject* parent)
         : SignalPainter{blink, parent}, m_redLamp{redLamp}, m_greenLamp{greenLamp}
     {
     }

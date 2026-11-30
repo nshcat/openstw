@@ -58,7 +58,7 @@ namespace Openstw::SpDr
         return this->m_geometry;
     }
 
-    Aperture* TrackIndicatorFeature::occupancyIndicator() const
+    const Aperture* TrackIndicatorFeature::occupancyIndicator() const
     {
         return this->m_occupancyLamp;
     }
