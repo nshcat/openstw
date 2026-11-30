@@ -8,6 +8,7 @@
 
 #include "renderinghelpers.hxx"
 #include "tilefeaturegraphicsobject.hxx"
+#include "weichentaste.hxx"
 
 class TileGraphicsObject;
 
@@ -21,7 +22,6 @@ namespace Rendering
     public: // == Metrics and color constants
         constexpr static qreal pivotToBorderPadding = 45.0f;
         constexpr static qreal pivotDiameter = 17.0f;
-        constexpr static QColor pivotOutlineColor{0x4b, 0x4b, 0x4b};
         constexpr static qreal stemIndicatorWidth = 20.0f;
         constexpr static qreal stemIndicatorToBorderPadding = 16.0f;
         constexpr static qreal straightIndicatorWidth = 37.0f;
@@ -39,6 +39,7 @@ namespace Rendering
 
     protected:
         virtual void positionSelf() override;
+        virtual void afterSetup() override;
 
     protected:
         // Paint the entire switch. This should be called with any required
@@ -77,7 +78,7 @@ namespace Rendering
         // Aperture representing the diverging switch branch
         const Openstw::SpDr::Aperture* m_branchLamp;
 
-        // Button representing the Weichentaste.
-        Openstw::SpDr::Button* m_weichenTaste;
+        // Graphics object drawing the Weichentaste.
+        WeichenTaste* m_weichenTaste;
     };
 }

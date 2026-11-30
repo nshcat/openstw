@@ -13,8 +13,10 @@ namespace Rendering
         this->m_straightLamp = this->linkAperture(feature->straightLamp());
         this->m_branchLamp = this->linkAperture(feature->branchLamp());
 
-        // Retrieve the Weichentaste button.
-        this->m_weichenTaste = this->linkButton(feature->weichenTaste());
+        // Retrieve the Weichentaste button, and construct graphics object
+        // representing it.
+        auto* weichenTasteButton = this->linkButton(feature->weichenTaste());
+        this->m_weichenTaste = new WeichenTaste{weichenTasteButton, this};
     }
 
     QRectF SwitchFeatureObject::boundingRect() const
@@ -27,6 +29,12 @@ namespace Rendering
     {
         // Anchored to the top left of our bounding rect.
         this->setPos(this->boundingRect().topLeft());
+    }
+
+    void SwitchFeatureObject::afterSetup()
+    {
+        // Setup dimensions of our Weichentaste graphics object.
+        this->m_weichenTaste->setup(this->measureWeichenTaste(this->boundingRect(), this->m_feature->orientation()));
     }
 
     void SwitchFeatureObject::paintSwitch(QPainter* painter, const QRectF& boundingRect,

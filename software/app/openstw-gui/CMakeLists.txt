@@ -19,6 +19,10 @@ set(PROJECT_SOURCES
         src/mainwindow.ui
         src/rendering/features/switchfeatureobject.cxx
         src/rendering/features/switchfeatureobject.hxx
+        src/rendering/buttonobject.cxx
+        src/rendering/buttonobject.hxx
+        src/rendering/weichentaste.cxx
+        src/rendering/weichentaste.hxx
 )
 
 if (${QT_VERSION_MAJOR} GREATER_EQUAL 6)

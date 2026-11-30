@@ -110,7 +110,7 @@ namespace Openstw::Simulation
 
     void Simulation::update(const float deltaTime)
     {
-        static float testTimer{0.0f};
+        /*static float testTimer{0.0f};
         static bool flag{false};
 
         testTimer += deltaTime;
@@ -135,7 +135,7 @@ namespace Openstw::Simulation
             }
 
             flag = !flag;
-        }
+        }*/
     }
 
     void Simulation::populateSimulation(QDomElement xmlElement)
