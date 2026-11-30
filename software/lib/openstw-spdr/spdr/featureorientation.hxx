@@ -25,4 +25,7 @@ namespace Openstw::SpDr
     }
 
     using namespace FeatureOrientationNS;
+
+    // Retrieve inverted orientation for given feature orientation.
+    FeatureOrientation invertOrientation(const FeatureOrientation orientation);
 }

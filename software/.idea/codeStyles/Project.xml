@@ -103,7 +103,7 @@
     </clangFormatSettings>
     <files>
       <extensions>
-        <pair source="cxx" header="hxx" fileNamingConvention="NONE" />
+        <pair source="cxx" header="hxx" fileNamingConvention="LOWERCASE" />
         <pair source="c" header="h" fileNamingConvention="NONE" />
         <pair source="cu" header="cuh" fileNamingConvention="NONE" />
         <pair source="ixx" header="" fileNamingConvention="NONE" />

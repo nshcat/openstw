@@ -36,15 +36,17 @@ public:
 public: // == QGraphicsItem implementation
     virtual QRectF boundingRect() const override;
     virtual void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) override;
+
+protected: // == QGraphicsItem implementation
     virtual void mousePressEvent(QGraphicsSceneMouseEvent* event) override;
 
 public:
+    // Setup tile graphics object by creating feature objects for all feature
+    // layers that make up the SpDr tile associated with this object.
     void setup();
 
-    /**
-     * @brief Calculates the horizontal area over or under the track marker, used for rendering
-     * tile contents such as signals, lamps and buttons.
-     */
+    // Calculates the horizontal area over or under the track marker, used for rendering
+    // tile contents such as signals, lamps and buttons.
     QRectF horizontalDrawingAreaRect(Rendering::VerticalDirection position) const;
 
 protected:

@@ -7,14 +7,17 @@
 #include <interlocking/elements/tracksection.hxx>
 #include <interlocking/system.hxx>
 
-#include <orientedfeaturelayer.hxx>
-#include <switchbranchorientation.hxx>
-#include <switchstyle.hxx>
+#include "../aperture.hxx"
+#include "../featureorientation.hxx"
+#include "../featuretype.hxx"
+#include "../orientedfeaturelayer.hxx"
+#include "../switchbranchorientation.hxx"
+#include "../switchstyle.hxx"
 
 namespace Openstw::SpDr
 {
     // SpDr tile feature that represents a switch.
-    class SwitchFeature : public OrientedFeatureLayer 
+    class SwitchFeature : public OrientedFeatureLayer
     {
         Q_OBJECT
 

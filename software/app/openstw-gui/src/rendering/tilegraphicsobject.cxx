@@ -5,7 +5,10 @@
 #include "hpsignalfeatureobject.hxx"
 #include "logging.hxx"
 #include "renderinghelpers.hxx"
+#include "spdr/features/switchfeature.hxx"
 #include "tilegraphicsobject.hxx"
+
+#include "switchfeatureobject.hxx"
 #include "tilerenderingconstants.hxx"
 #include "trackindicatorfeatureobject.hxx"
 
@@ -108,6 +111,27 @@ void TileGraphicsObject::setup()
                 }
 
                 layerRenderer = new Rendering::HpSignalFeatureObject{feature, this};
+                break;
+            }
+
+        case Openstw::SpDr::FeatureType::Switch:
+            {
+                auto* feature = dynamic_cast<const Openstw::SpDr::SwitchFeature*>(featureLayer);
+
+                if (!feature)
+                {
+                    // clang-format off
+                    qCWarning(catGui)
+                        << "Encountered unexpected dynamic type mismatch for feature of type '"
+                        << featureLayer->type()
+                        << "', ignoring"
+                        << Qt::endl;
+                    // clang-format on
+
+                    continue;
+                }
+
+                layerRenderer = new Rendering::SwitchFeatureObject{feature, this};
                 break;
             }
 
