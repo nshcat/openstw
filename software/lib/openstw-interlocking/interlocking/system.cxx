@@ -38,14 +38,7 @@ namespace Openstw::Interlocking
         // If the request is directed at the routing system, pass it on.
         if (request->category() == RequestCategory::Routing)
         {
-            auto* routingRequest = dynamic_cast<RoutingRequest*>(request);
-
-            if (!routingRequest)
-            {
-                throw Core::RuntimeError("Request was unexpectely not an instance of RoutingRequest");
-            }
-
-            this->m_routing->handleRequest(routingRequest);
+            this->m_routing->handleRequest(request->as<RoutingRequest>());
         }
         else
         {

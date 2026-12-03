@@ -4,6 +4,9 @@
 #include <QObject>
 #include <QUuid>
 #include <optional>
+#include <type_traits>
+
+#include <core/exception.hxx>
 
 #include "requestcategory.hxx"
 #include "requestdenialreason.hxx"
@@ -46,6 +49,15 @@ namespace Openstw::Interlocking
         const QDateTime& timestamp() const;
 
     public:
+        // Down-cast request to one of its base classes.
+        template <typename T, typename = std::enable_if_t<std::is_base_of_v<Request, T>>>
+        T* as();
+
+        // Down-cast request to one of its base classes.
+        template <typename T, typename = std::enable_if_t<std::is_base_of_v<Request, T>>>
+        const T* as() const;
+
+    public:
         // Mark the request as completed.
         void complete();
 
@@ -79,4 +91,31 @@ namespace Openstw::Interlocking
         QDateTime m_timestamp{QDateTime::currentDateTime()};
     };
 
+    // Down-cast request to one of its base classes.
+    template <typename T, typename>
+    T* Request::as()
+    {
+        auto* derived = dynamic_cast<T*>(this);
+
+        if (!derived)
+        {
+            throw Core::RuntimeError("Unexpected type mismatch in interlocking request");
+        }
+
+        return derived;
+    }
+
+    // Down-cast request to one of its base classes.
+    template <typename T, typename>
+    const T* Request::as() const
+    {
+        auto* derived = dynamic_cast<const T*>(this);
+
+        if (!derived)
+        {
+            throw Core::RuntimeError("Unexpected type mismatch in interlocking request");
+        }
+
+        return derived;
+    }
 }
