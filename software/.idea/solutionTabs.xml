@@ -10,6 +10,7 @@
       <TabRule name="Interlocking" pattern="*interlocking/*" color="#E8B04A" group="interlocking" />
       <TabRule name="Core" pattern="*core/*" color="#64B587" group="core" />
       <TabRule name="Sim" pattern="*sim/*" color="#e06c75" group="sim" />
+      <TabRule name="Gui" pattern="*gui/*" color="#57965c" group="gui" />
     </rules>
   </component>
 </project>

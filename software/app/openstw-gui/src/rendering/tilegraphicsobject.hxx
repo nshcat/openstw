@@ -7,6 +7,7 @@
 #include <spdr/tile.hxx>
 
 #include "blinkgenerator.hxx"
+#include "buttonlatcher.hxx"
 #include "renderinghelpers.hxx"
 #include "tilefeaturegraphicsobject.hxx"
 #include "tilerenderingconstants.hxx"
@@ -20,7 +21,7 @@ public:
     constexpr static qreal tileHeight = Rendering::TileRenderingConstants::tileHeight;
 
 public:
-    TileGraphicsObject(Openstw::SpDr::Tile* tile, BlinkGenerator* blink);
+    TileGraphicsObject(Openstw::SpDr::Tile* tile, BlinkGenerator* blink, ButtonLatcher* latcher);
 
 public:
     // The tile this graphics object is associated with.
@@ -28,6 +29,10 @@ public:
 
     // The global blink generator used to render blinking apertures.
     BlinkGenerator* blinkGenerator() const;
+
+    // The global button latcher used to give all buttons latching behaviour,
+    // which makes interacting with the SpDr system using a mouse possible.
+    ButtonLatcher* buttonLatcher() const;
 
     // The bounding rect of the inner tile, without the border.
     // Use this when rendering tile contents.
@@ -60,4 +65,8 @@ protected:
 
     // The global blink generator used to render blinking apertures.
     BlinkGenerator* m_blink;
+
+    // The global button latcher used to give all buttons latching behaviour,
+    // which makes interacting with the SpDr system using a mouse possible.
+    ButtonLatcher* m_buttonLatcher;
 };

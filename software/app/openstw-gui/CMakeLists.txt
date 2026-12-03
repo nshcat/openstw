@@ -23,6 +23,8 @@ set(PROJECT_SOURCES
         src/rendering/buttonobject.hxx
         src/rendering/weichentaste.cxx
         src/rendering/weichentaste.hxx
+        src/buttonlatcher.cxx
+        src/buttonlatcher.hxx
 )
 
 if (${QT_VERSION_MAJOR} GREATER_EQUAL 6)

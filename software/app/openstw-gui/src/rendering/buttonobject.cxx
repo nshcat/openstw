@@ -12,6 +12,21 @@ namespace Rendering
     ButtonObject::ButtonObject(Openstw::SpDr::Button* button, QStringView name, TileFeatureGraphicsObject* parent)
         : QGraphicsObject{parent}, m_button{button}, m_name{name}, m_featureObject{parent}
     {
+        // Retrieve the button latcher from the tile object.
+        this->m_latcher = parent->tileGraphicsObject()->buttonLatcher();
+
+        // Listen to the latch release signal emitted by the button latcher
+        // clang-format off
+        connect(this->m_latcher, &ButtonLatcher::buttonsReleased,
+                this, &ButtonObject::onButtonsReleased);
+        // clang-format on
+
+        // We also need to redraw ourselved whenever the state of the underlying
+        // SpDr button changes.
+        // clang-format off
+        connect(this->button(), &Openstw::SpDr::Button::stateChanged,
+                this, &ButtonObject::onButtonStateChanged);
+        // clang-format on
     }
 
     QStringView ButtonObject::name() const
@@ -28,9 +43,20 @@ namespace Rendering
     {
         if (event->button() & Qt::MouseButton::LeftButton)
         {
-            qCDebug(catGui()) << "Left click on button " << this->name() << Qt::endl;
+            // Latch the button in.
+            if (!this->button()->pressed())
+            {
+                qCDebug(catGui) << "Latched button " << this->name() << Qt::endl;
 
-            this->button()->setState(Openstw::SpDr::ButtonState::Pressed);
+                // Update the buttons state. This will send out button state changed
+                // signals for other code to listen to.
+                this->button()->setState(Openstw::SpDr::ButtonState::Pressed);
+
+                // Notify the latcher that the button is currently being held.
+                // This will start the latching sequence, and for as long as the
+                // user holds the button, no auto release timer will run.
+                this->m_latcher->onButtonHeld(this->button());
+            }
         }
     }
 
@@ -38,9 +64,17 @@ namespace Rendering
     {
         if (event->button() & Qt::MouseButton::LeftButton)
         {
-            qCDebug(catGui()) << "Left click release on button " << this->name() << Qt::endl;
+            // If we are currently being held, tell the button latcher that
+            // the user has finished holding the button.
+            // This will start an auto release timer, which gets reset on each additional
+            // button input added to the current chord.
+            if (this->button()->pressed())
+            {
+                qCDebug(catGui) << "Button " << this->name() << " is no longer being held, notifying button latcher"
+                                << Qt::endl;
 
-            this->button()->setState(Openstw::SpDr::ButtonState::Released);
+                this->m_latcher->onButtonLatched(this->button());
+            }
         }
     }
 
@@ -51,6 +85,23 @@ namespace Rendering
         contextMenu.addAction("Help");
 
         contextMenu.exec(event->screenPos());
+    }
+
+    void ButtonObject::onButtonsReleased()
+    {
+        // If this button is currently latched in, release it.
+        if (this->button()->pressed())
+        {
+            qCDebug(catGui) << "Button " << this->name() << " has received release signal, unlatching" << Qt::endl;
+
+            this->button()->setState(Openstw::SpDr::ButtonState::Released);
+        }
+    }
+
+    void ButtonObject::onButtonStateChanged(Openstw::SpDr::ButtonState newState)
+    {
+        // Invalidate ourselves, causing a redraw to be queued.
+        this->update();
     }
 
     void ButtonObject::setup(const QRectF& boundingRect)

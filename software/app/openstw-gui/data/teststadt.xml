@@ -230,6 +230,12 @@
                                TrackSection="TS2"/>
                     </Layers>
                 </Tile>
+                <Tile X="6" Y="0">
+                    <Layers>
+                        <Layer Type="Switch" Style="Steep" Orientation="Backward" Branch="Down" Switch="W2"
+                               TrackSection="TS5"/>
+                    </Layers>
+                </Tile>
             </Tiles>
         </Stelltisch>
     </SpDr>

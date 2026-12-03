@@ -12,9 +12,14 @@
 #include "tilerenderingconstants.hxx"
 #include "trackindicatorfeatureobject.hxx"
 
-TileGraphicsObject::TileGraphicsObject(Openstw::SpDr::Tile* tile, BlinkGenerator* blink)
-    : m_tile(tile), m_blink{blink}
+TileGraphicsObject::TileGraphicsObject(Openstw::SpDr::Tile* tile, BlinkGenerator* blink, ButtonLatcher* latcher)
+    : m_tile(tile), m_blink{blink}, m_buttonLatcher{latcher}
 {
+}
+
+ButtonLatcher* TileGraphicsObject::buttonLatcher() const
+{
+    return this->m_buttonLatcher;
 }
 
 Openstw::SpDr::Tile* TileGraphicsObject::tile() const

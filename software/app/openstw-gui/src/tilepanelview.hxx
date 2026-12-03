@@ -7,12 +7,11 @@
 #include <spdr/stelltisch.hxx>
 
 #include "blinkgenerator.hxx"
+#include "buttonlatcher.hxx"
 
-/**
- * @brief The TilePanelView class displays a TilePanel using a QGraphicsView,
- * and supports displaying and interacting with auxilliary elements such as magnets
- * placed on the panel
- */
+// The TilePanelView class displays a TilePanel using a QGraphicsView,
+// and supports displaying and interacting with auxilliary elements such as magnets
+// placed on the panel
 class TilePanelView : public QGraphicsView
 {
     Q_OBJECT
@@ -43,4 +42,5 @@ protected:
     QGraphicsScene* m_scene{};
     QGraphicsItemGroup* m_tileItemGroup{}; //< Holds all graphics items that render the stellwerk tiles
     BlinkGenerator* m_blink;
+    ButtonLatcher* m_latcher;
 };

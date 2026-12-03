@@ -12,6 +12,8 @@
 TilePanelView::TilePanelView(BlinkGenerator* blink)
     : m_blink{blink}
 {
+    this->m_latcher = new ButtonLatcher{this};
+
     this->setBackgroundBrush(Qt::white);
     this->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     this->setDragMode(DragMode::ScrollHandDrag);
@@ -38,7 +40,7 @@ void TilePanelView::setTilePanel(Openstw::SpDr::Stelltisch* tilePanel)
         for (std::size_t iy = 0; iy < tilePanel->height(); ++iy)
         {
             auto* tile = *tilePanel->tile(ix, iy);
-            auto* tileItem = new TileGraphicsObject{tile, this->m_blink};
+            auto* tileItem = new TileGraphicsObject{tile, this->m_blink, this->m_latcher};
             tileItem->setPos(ix * TileGraphicsObject::tileWidth, iy * TileGraphicsObject::tileHeight);
             tileGraphicsObject.append(tileItem);
             this->m_scene->addItem(tileItem);

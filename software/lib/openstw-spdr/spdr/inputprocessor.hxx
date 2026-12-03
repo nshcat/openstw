@@ -3,6 +3,7 @@
 #include "button.hxx"
 #include "tile.hxx"
 #include <QObject>
+#include <QSet>
 
 namespace Openstw::SpDr
 {
@@ -24,9 +25,7 @@ namespace Openstw::SpDr
          * (this class shouldnt block when it hands the requests to the interlocking
          * system)
          */
-
         Q_OBJECT
-
     public:
         explicit InputProcessor(QObject* parent = nullptr);
 
@@ -36,8 +35,14 @@ namespace Openstw::SpDr
         // Process a button state change signal.
         void onButtonStateChanged(const Openstw::SpDr::Tile* tile, const Openstw::SpDr::Button* button,
                                   Openstw::SpDr::ButtonState newState);
+    protected:
+        // The number of currently active buttons.
+        qsizetype activeButtonCount() const;
 
     protected:
+        // All buttons that are currently pressed down.
+        QSet<const Button*> m_activeButtons{};
+
         // XXX State machine..
     };
 }

@@ -4,12 +4,15 @@
 
 #include <spdr/button.hxx>
 
+#include "buttonlatcher.hxx"
 #include "icontextmenuprovider.hxx"
 #include "tilefeaturegraphicsobject.hxx"
 
 namespace Rendering
 {
     // Base class for graphics objects that represent buttons on SpDr tiles.
+    // It latches on mouse click, allowing users to perform multi-button
+    // chords with a standard computer mouse.
     class ButtonObject : public QGraphicsObject, public IContextMenuProvider
     {
         Q_OBJECT;
@@ -41,6 +44,15 @@ namespace Rendering
         virtual void mouseReleaseEvent(QGraphicsSceneMouseEvent* event) override;
         virtual void contextMenuEvent(QGraphicsSceneContextMenuEvent* event) override;
 
+    protected slots:
+        // Emitted by the button latcher when all buttons should be
+        // unlatched.
+        void onButtonsReleased();
+
+        // Emitted when the state of the button associated with this object
+        // changes.
+        void onButtonStateChanged(Openstw::SpDr::ButtonState newState);
+
     protected:
         // The tile feature object this button belongs to.
         TileFeatureGraphicsObject* m_featureObject;
@@ -53,5 +65,9 @@ namespace Rendering
 
         // Descriptive name for the button. Is shown in the context menu.
         QString m_name;
+
+        // Button latcher object we use to allow the user to input multi
+        // chord button inputs with a mouse.
+        ButtonLatcher* m_latcher;
     };
 }
