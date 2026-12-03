@@ -46,7 +46,7 @@ namespace Rendering
             // Latch the button in.
             if (!this->button()->pressed())
             {
-                qCDebug(catGui) << "Latched button " << this->name() << Qt::endl;
+                qCDebug(catGui) << "Latched button " << this->button()->identifier() << Qt::endl;
 
                 // Update the buttons state. This will send out button state changed
                 // signals for other code to listen to.
@@ -70,8 +70,8 @@ namespace Rendering
             // button input added to the current chord.
             if (this->button()->pressed())
             {
-                qCDebug(catGui) << "Button " << this->name() << " is no longer being held, notifying button latcher"
-                                << Qt::endl;
+                qCDebug(catGui) << "Button " << this->button()->identifier()
+                                << " is no longer being held, notifying button latcher" << Qt::endl;
 
                 this->m_latcher->onButtonLatched(this->button());
             }

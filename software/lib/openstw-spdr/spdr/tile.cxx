@@ -26,7 +26,15 @@ namespace Openstw
 
             layer->setParent(this);
 
-            // XXX Add its apertures and such to our registry?
+            // Forward any button signals emitted by the feature layer
+            // to our own button state change signal.
+            // clang-format off
+            connect(layer, &FeatureLayer::buttonStateChanged,
+                    this, [this](const Button* button, ButtonState newState)
+                    {
+                        emit this->buttonStateChanged(button, newState);
+                    });
+            // clang-format on
         }
     }
 }

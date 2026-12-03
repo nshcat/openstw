@@ -25,6 +25,16 @@ namespace Openstw::SpDr
                 TileLocation location{ix, iy};
                 auto* tile = new Tile{location, this};
                 this->m_tiles.append(tile);
+
+                // Listen to any button state changed signals emitted by the tile,
+                // and forward those signals to our own button state changed signal.
+                // clang-format off
+                connect(tile, &Tile::buttonStateChanged,
+                        this, [this, tile](const Button* button, ButtonState newState)
+                        {
+                           emit this->buttonStateChanged(tile, button, newState);
+                        });
+                // clang-format on
             }
         }
         // ==
