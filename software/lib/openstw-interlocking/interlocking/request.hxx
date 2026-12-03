@@ -1,11 +1,13 @@
 #pragma once
 
-#include "requestdenialreason.hxx"
-#include "requeststate.hxx"
-#include "requesttype.hxx"
+#include <QDateTime>
 #include <QObject>
 #include <QUuid>
 #include <optional>
+
+#include "requestcategory.hxx"
+#include "requestdenialreason.hxx"
+#include "requeststate.hxx"
 
 namespace Openstw::Interlocking
 {
@@ -15,14 +17,15 @@ namespace Openstw::Interlocking
         Q_OBJECT
 
     public:
-        explicit Request(RequestType type, QObject* parent = nullptr);
+        // Base class constructor for interlocking requests.
+        explicit Request(RequestCategory category, QObject* parent = nullptr);
 
     public:
         // Unique identifier of this request.
         const QUuid& identifier() const;
 
-        // Type of this request.
-        RequestType type() const;
+        // Category of this request.
+        RequestCategory category() const;
 
         // Current state of this request.
         RequestState state() const;
@@ -38,6 +41,9 @@ namespace Openstw::Interlocking
 
         // Whether the request was completed.
         bool wasCompleted() const;
+
+        // Timestamp describing when this request was issued.
+        const QDateTime& timestamp() const;
 
     public:
         // Mark the request as completed.
@@ -60,14 +66,17 @@ namespace Openstw::Interlocking
         // Unique identifier of this request.
         QUuid m_id{QUuid::createUuid()};
 
-        // Type of this request.
-        RequestType m_type;
+        // General category of this request.
+        RequestCategory m_category;
 
         // Current state of this request.
         RequestState m_state{RequestState::Pending};
 
         // If this request was denied, the reason for said denial.
         std::optional<RequestDenialReason> m_denialReason{};
+
+        // Timestamp describing when this request was issued.
+        QDateTime m_timestamp{QDateTime::currentDateTime()};
     };
 
 }

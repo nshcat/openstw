@@ -3,8 +3,8 @@
 
 namespace Openstw::Interlocking
 {
-    Request::Request(RequestType type, QObject* parent)
-        : QObject{parent}, m_type{type}
+    Request::Request(RequestCategory category, QObject* parent)
+        : QObject{parent}, m_category{category}
     {
     }
 
@@ -13,9 +13,14 @@ namespace Openstw::Interlocking
         return this->m_id;
     }
 
-    RequestType Request::type() const
+    RequestCategory Request::category() const
     {
-        return this->m_type;
+        return this->m_category;
+    }
+
+    const QDateTime& Request::timestamp() const
+    {
+        return this->m_timestamp;
     }
 
     RequestState Request::state() const

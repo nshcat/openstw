@@ -17,6 +17,9 @@ namespace Openstw::Interlocking
 
             // Route was invalid
             InvalidRoute = 1,
+
+            // Request not implemented.
+            NotImplemented = 2,
         };
 
         Q_ENUM_NS(RequestDenialReason)

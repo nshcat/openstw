@@ -12,11 +12,18 @@ namespace Openstw::SpDr
 
         // == Create input processor, and hook up button signals emitted
         // from the stelltisch to its state change processing slot.
-        this->m_input = new InputProcessor(this);
+        this->m_input = new InputProcessor{this};
 
         // clang-format off
         connect(this->m_stelltisch, &Stelltisch::buttonStateChanged,
                 this->m_input, &InputProcessor::onButtonStateChanged);
+        // clang-format on
+
+        // Also, connect any requests emitted by it to the interlocking systems
+        // request handler.
+        // clang-format off
+        connect(this->m_input, &InputProcessor::requestIssued,
+                this->m_interlocking, &Interlocking::System::handleRequest);
         // clang-format on
         // ==
     }

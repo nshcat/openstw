@@ -1,9 +1,12 @@
 #pragma once
 
-#include "button.hxx"
-#include "tile.hxx"
 #include <QObject>
 #include <QSet>
+
+#include <interlocking/request.hxx>
+
+#include "button.hxx"
+#include "tile.hxx"
 
 namespace Openstw::SpDr
 {
@@ -14,27 +17,22 @@ namespace Openstw::SpDr
     // with this classes slot for processing button states externally.
     class InputProcessor : public QObject
     {
-        /* IDEA: `Openstw::Interlocking` exposes `Request`, this class
-         * emits those using a signal, and the interlocking system can receive them.
-         * During processing, the request could be granted or denied (and in the latter
-         * case, contain an explanation as to why it was rejected).
-         * The Ui could then show the reason in a status bar or something!
-         * Request errors could be emitted by the interlocking system itself.
-         * This class shouldnt need to concern itself with those - and the
-         * requests itself would be handled asynchroniosly anyways
-         * (this class shouldnt block when it hands the requests to the interlocking
-         * system)
-         */
         Q_OBJECT
+
     public:
+        // Construct new input processor instance.
         explicit InputProcessor(QObject* parent = nullptr);
 
     signals:
+        // Emitted whenever a new request is issued as an reaction to
+        // a button input sequence.
+        void requestIssued(Openstw::Interlocking::Request* request);
 
     public slots:
         // Process a button state change signal.
         void onButtonStateChanged(const Openstw::SpDr::Tile* tile, const Openstw::SpDr::Button* button,
                                   Openstw::SpDr::ButtonState newState);
+
     protected:
         // The number of currently active buttons.
         qsizetype activeButtonCount() const;

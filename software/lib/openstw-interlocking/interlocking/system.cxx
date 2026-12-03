@@ -12,7 +12,8 @@ namespace Openstw::Interlocking
     System::System(Topology::Topology* topology, QObject* parent)
         : QObject{parent}, m_topology{topology}
     {
-    } 
+        this->m_routing = new RoutingSystem{this};
+    }
 
     Topology::Topology* System::topology() const
     {
@@ -34,8 +35,23 @@ namespace Openstw::Interlocking
 
     void System::handleRequest(Request* request)
     {
-        // XXXTODO
-        return;
+        // If the request is directed at the routing system, pass it on.
+        if (request->category() == RequestCategory::Routing)
+        {
+            auto* routingRequest = dynamic_cast<RoutingRequest*>(request);
+
+            if (!routingRequest)
+            {
+                throw Core::RuntimeError("Request was unexpectely not an instance of RoutingRequest");
+            }
+
+            this->m_routing->handleRequest(routingRequest);
+        }
+        else
+        {
+            // Otherwise, deny it.
+            request->deny(RequestDenialReason::NotImplemented);
+        }
     }
 
     void System::populateFromXml(QDomElement xmlElement)

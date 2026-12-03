@@ -1,10 +1,12 @@
 #pragma once
 
-#include "inputprocessor.hxx"
-#include "stelltisch.hxx"
 #include <QDomElement>
 #include <QObject>
+
 #include <interlocking/system.hxx>
+
+#include "inputprocessor.hxx"
+#include "stelltisch.hxx"
 
 namespace Openstw::SpDr
 {
@@ -14,6 +16,7 @@ namespace Openstw::SpDr
         Q_OBJECT
 
     public:
+        // Create new stellwerk instance.
         explicit Stellwerk(Interlocking::System* interlocking, Stelltisch* stelltisch, QObject* parent = nullptr);
 
     public:
@@ -34,8 +37,6 @@ namespace Openstw::SpDr
         // The interlocking system associated with this stelltisch
         Interlocking::System* interlocking();
 
-    signals:
-
     protected:
         // Reference to the interlocking system the SpDr simulation
         // is sitting on top of.
@@ -48,7 +49,8 @@ namespace Openstw::SpDr
 
         // The input processor takes care of registering individual
         // SpDr button state changes and turning them into interlocking
-        // requests that get passed to the interlocking system.
+        // commands that get passed to the various parts of the interlocking
+        // system.
         InputProcessor* m_input;
     };
 

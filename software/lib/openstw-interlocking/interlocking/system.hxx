@@ -1,15 +1,17 @@
 #pragma once
 
-#include "elements/tracksection.hxx"
-#include "request.hxx"
-#include "route.hxx"
 #include <QDomElement>
 #include <QHash>
 #include <QList>
 #include <QObject>
 #include <QQueue>
 #include <QVector>
+
 #include <topo/topology.hxx>
+
+#include "elements/tracksection.hxx"
+#include "request.hxx"
+#include "routingsystem.hxx"
 
 namespace Openstw::Interlocking
 {
@@ -21,6 +23,7 @@ namespace Openstw::Interlocking
         Q_OBJECT
 
     public:
+        // Create new interlocking system instance.
         System(Topology::Topology* topology, QObject* parent = nullptr);
 
     public:
@@ -32,13 +35,14 @@ namespace Openstw::Interlocking
         // Topology object associated with the interlocking system
         Topology::Topology* topology() const;
 
+    public:
         // Retrieve interlocking element with given identifier.
         std::optional<Element*> element(QStringView identifier);
 
     public slots:
         // Handle given interlocking request.
         // The interlocking system will acquire ownership of it.
-        void handleRequest(Request* request);
+        void handleRequest(Openstw::Interlocking::Request* request);
 
     protected: // == Deserializing
         // Populate interlocking network contents from given XML element.
@@ -61,10 +65,8 @@ namespace Openstw::Interlocking
         // network, such as signals, track sections and switches.
         QHash<QString, Element*> m_elements{};
 
-        // Queue containing all active interlocking requests.
-        QQueue<Request*> m_activeRequests{};
-
-        // Collection of all routes that havent been released yet.
-        QList<Route*> m_activeRoutes{};
+        // System that takes care of routing-related tasks, and manages
+        // all known routes.
+        RoutingSystem* m_routing;
     };
 }
